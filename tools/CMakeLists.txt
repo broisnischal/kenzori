@@ -1,0 +1,6 @@
+add_executable(yopp_cli cli/main.cpp)
+set_target_properties(yopp_cli PROPERTIES OUTPUT_NAME yopp)
+target_link_libraries(yopp_cli PRIVATE yopp)
+if(MINGW)
+  target_link_options(yopp_cli PRIVATE -static)
+endif()

@@ -1,0 +1,18 @@
+function(yopp_example NAME)
+  add_executable(${NAME} ${NAME}/main.cpp)
+  target_link_libraries(${NAME} PRIVATE yopp)
+  if(MINGW)
+    # Self-contained binaries: no libstdc++/libgcc DLLs needed on PATH.
+    target_link_options(${NAME} PRIVATE -static)
+  endif()
+endfunction()
+
+yopp_example(hello)
+yopp_example(counter)
+yopp_example(devices)
+yopp_example(conduish)
+yopp_example(gallery)
+yopp_example(layouts)
+yopp_example(pro)
+yopp_example(terminal)
+yopp_example(gpu)
