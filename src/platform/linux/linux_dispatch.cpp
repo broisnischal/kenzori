@@ -6,6 +6,7 @@
 
 #include "yopp/async/dispatch.hpp"
 
+#include <fcntl.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -35,7 +36,9 @@ int g_pipe[2] = {-1, -1};
 
 void ensurePipe() {
     if (g_pipe[0] == -1) {
-        if (pipe(g_pipe) != 0) return;
+        // Non-blocking so pump()'s drain loop returns EAGAIN on an empty pipe
+        // instead of blocking the event loop; CLOEXEC to avoid fd leaks.
+        if (pipe2(g_pipe, O_NONBLOCK | O_CLOEXEC) != 0) return;
     }
 }
 
